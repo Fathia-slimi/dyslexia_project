@@ -2,10 +2,10 @@
 
 ## Description Générale
 
-Le projet **Dyslexia** est une application complète conçue pour aider les personnes atteintes de dyslexie. Ce projet fusionné combine un backend Java robuste avec un frontend Vue.js moderne et réactif.
+Le projet **Dyslexia** est une application complète et intelligente conçue pour aider les personnes atteintes de dyslexie. Ce projet fusionné combine un backend Java robuste, un frontend Vue.js moderne et un modèle de Machine Learning avancé.
 
 ### Objectif
-Fournir une plateforme accessible et conviviale pour les utilisateurs dyslexiques avec des outils d'apprentissage et de support personnalisés.
+Fournir une plateforme accessible et conviviale pour les utilisateurs dyslexiques avec des outils d'apprentissage, de support personnalisés et des prédictions intelligentes basées sur l'IA.
 
 ---
 
@@ -17,6 +17,7 @@ Fournir une plateforme accessible et conviviale pour les utilisateurs dyslexique
 - Authentification et autorisation sécurisées
 - Gestion de base de données
 - Logique métier avancée
+- Intégration avec le modèle ML
 
 ### Frontend (Vue.js)
 - Interface utilisateur moderne et intuitive
@@ -24,6 +25,14 @@ Fournir une plateforme accessible et conviviale pour les utilisateurs dyslexique
 - Design responsive (mobile, tablette, desktop)
 - Composants réutilisables
 - Hot-reload en développement
+- Affichage des prédictions ML
+
+### Model (Machine Learning - Python)
+- Modèle entraîné pour la détection et l'analyse de la dyslexie
+- Notebook Jupyter complet avec EDA
+- Export et déploiement du modèle
+- API Flask pour les prédictions
+- Intégration avec le backend Java
 
 ---
 
@@ -34,38 +43,56 @@ dyslexia_project/
 ├── backend/                    # Application Java
 │   ├── src/                   # Code source Java
 │   ├── pom.xml                # Configuration Maven
+│   ├── README.md              # Documentation backend
 │   └── [autres fichiers Java]
 │
 ├── frontend/                   # Application Vue.js
 │   ├── src/                   # Composants et logique Vue
 │   ├── public/                # Assets statiques
 │   ├── package.json           # Dépendances npm
-│   └── vue.config.js          # Configuration Vue
+│   ├── vue.config.js          # Configuration Vue
+│   ├── README.md              # Documentation frontend
+│   └── [autres fichiers Vue]
+│
+├── model/                      # Modèle Machine Learning
+│   ├── dyslexic.ipynb         # Notebook Jupyter principal
+│   ├── README.md              # Documentation modèle
+│   └── [fichiers Python]
 │
 └── README.md                   # Ce fichier
 ```
 
 ### Détails des Dossiers
 
-**`/backend`**
+**`/backend`** (Java)
 - Backend Java original du projet dyslexia
 - Gère la logique métier et l'accès aux données
-- Exposed des APIs pour le frontend
+- Expose des APIs REST pour le frontend
+- Intègre les prédictions du modèle ML
 
-**`/frontend`**
+**`/frontend`** (Vue.js)
 - Frontend Vue.js original du projet dyslexia_frontend_v2
 - Consomme les APIs du backend
-- Fourni l'interface utilisateur
+- Fournit l'interface utilisateur
+- Affiche les résultats du modèle ML
+
+**`/model`** (Machine Learning - Python)
+- Modèle ML entraîné en Jupyter Notebook
+- Ensemble de données d'entraînement et de test
+- Scripts d'exportation du modèle
+- Documentation d'intégration
 
 ---
 
 ## Installation 🚀
 
-### Prérequis
+### Prérequis Globaux
 - **Node.js** (v14 ou supérieur) - Pour le frontend
-- **npm** ou **yarn** - Gestionnaire de paquets
+- **npm** ou **yarn** - Gestionnaire de paquets JavaScript
 - **Java** (JDK 8 ou supérieur) - Pour le backend
 - **Maven** - Pour construire le backend
+- **Python** (3.7 ou supérieur) - Pour le modèle ML
+- **Jupyter Notebook** - Pour exécuter le notebook
 
 ### Installation du Frontend
 
@@ -84,7 +111,7 @@ npm install
 npm run serve
 ```
 
-L'application será accessible sur `http://localhost:8080`
+L'application sera accessible sur `http://localhost:8080`
 
 ### Installation du Backend
 
@@ -103,7 +130,22 @@ mvn clean install
 mvn spring-boot:run
 ```
 
-(Ou utilisez votre IDE préféré pour exécuter l'application)
+### Installation du Modèle ML
+
+1. Accédez au dossier model :
+```bash
+cd model
+```
+
+2. Installez les dépendances Python :
+```bash
+pip install jupyter pandas numpy scikit-learn matplotlib seaborn
+```
+
+3. Lancez Jupyter Notebook :
+```bash
+jupyter notebook dyslexic.ipynb
+```
 
 ---
 
@@ -141,11 +183,50 @@ mvn test
 mvn spring-boot:run
 ```
 
+### Travail sur le Modèle ML
+
+1. Ouvrez le notebook Jupyter :
+```bash
+jupyter notebook model/dyslexic.ipynb
+```
+
+2. Exécutez les cellules dans l'ordre
+3. Entraînez le modèle
+4. Exportez le modèle entraîné
+
 ### Flux de Développement Recommandé
 
-1. **Backend en premier** : Démarrez le serveur backend
-2. **Frontend ensuite** : Lancez le serveur de développement Vue.js
-3. **Testez** : L'interface frontend communiquera avec l'API backend
+1. **Modèle ML en premier** : Entraînez et testez le modèle
+2. **Backend ensuite** : Créez les APIs et intégrez le modèle
+3. **Frontend en dernier** : Implémentez l'interface utilisateur
+4. **Test complet** : Vérifiez l'intégration end-to-end
+
+---
+
+## Intégration ML ↔ Backend ↔ Frontend 🔗
+
+### Architecture d'Intégration
+
+```
+Frontend (Vue.js)
+      ↓
+Backend (Java APIs)
+      ↓
+Model ML (Python/Flask)
+      ↓
+Prédictions & Résultats
+```
+
+### Flux de Données
+
+1. L'utilisateur fournit une entr��e via le frontend
+2. Le frontend envoie la requête au backend Java
+3. Le backend appelle l'API du modèle ML (Python)
+4. Le modèle fait la prédiction
+5. Les résultats sont renvoyés au frontend
+6. L'interface affiche les résultats
+
+Pour plus de détails, consultez les README de chaque dossier.
 
 ---
 
@@ -159,7 +240,15 @@ mvn spring-boot:run
 ### Backend
 - **Java** - Langage principal
 - **Maven** - Gestionnaire de dépendances
-- *Autres technologies selon votre configuration*
+- **Spring Boot** (probable)
+
+### Machine Learning
+- **Python** - Langage principal
+- **Jupyter Notebook** - Interface de développement
+- **Scikit-learn** - Modélisation ML
+- **Pandas** - Manipulation des données
+- **Numpy** - Calculs numériques
+- **Matplotlib/Seaborn** - Visualisation
 
 ---
 
@@ -177,9 +266,10 @@ Les contributions sont bienvenues ! Voici comment participer :
 
 ## Structure des Branches
 
-- `master` - Branche principale (production-ready)
+- `main` - Branche principale (production-ready)
 - `develop` - Branche de développement
 - `feature/*` - Branches de fonctionnalités
+- `bugfix/*` - Branches de corrections
 
 ---
 
@@ -189,6 +279,10 @@ Pour toute question ou problème :
 - Consultez la documentation dans chaque dossier
 - Vérifiez les issues existantes
 - Créez une nouvelle issue si nécessaire
+- Consultez les READMEs spécifiques :
+  - `backend/README.md` - Questions backend
+  - `frontend/README.md` - Questions frontend
+  - `model/README.md` - Questions ML
 
 ---
 
@@ -201,8 +295,23 @@ Ce projet est fourni sans licence spécifique. Assurez-vous d'ajouter une licenc
 ## Notes Importantes ⚠️
 
 - Assurez-vous que le backend est en cours d'exécution avant de tester le frontend
-- Vérifiez que les ports sont disponibles (généralement 8080 pour Vue, 8081+ pour Java)
+- Assurez-vous que le modèle ML est disponible avant d'appeler l'API de prédiction
+- Vérifiez que les ports sont disponibles (généralement 8080 pour Vue, 8081+ pour Java, 5000 pour Flask)
 - Configurez les variables d'environnement si nécessaire
+- Gardez le modèle ML à jour avec les dernières données
+
+---
+
+## Roadmap 🗺️
+
+- [ ] Intégration complète ML ↔ Backend
+- [ ] Optimisation du modèle ML
+- [ ] Amélioration de l'interface utilisateur
+- [ ] Tests unitaires complets
+- [ ] Déploiement en production
+- [ ] Documentation API Swagger
+- [ ] Système de cache
+- [ ] Métriques et monitoring
 
 ---
 
